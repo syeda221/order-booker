@@ -1,0 +1,618 @@
+/* ============================================================
+   PROWAVE TECHNOLOGIES — MOBILE RESPONSIVE LAYER (loaded AFTER style.css)
+   Makes the admin panel fully mobile friendly.
+   ============================================================ */
+
+html, body {
+    overflow-x: hidden;
+}
+
+/* ---------- TOP NAV / HEADER ---------- */
+/* Compact sticky header on phones/tablets */
+@media (max-width: 991.98px) {
+    .rt_nav_header.horizontal-layout {
+        position: -webkit-sticky;
+        position: sticky;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1050;
+        background: linear-gradient(90deg, #0e7a4b 0%, #159a61 100%);
+        box-shadow: 0 2px 14px rgba(14, 122, 75, .18);
+    }
+
+    .rt_nav_header.horizontal-layout .top_nav {
+        height: 58px !important;
+        min-height: 58px;
+        background: linear-gradient(90deg, #0e7a4b 0%, #159a61 100%);
+        box-shadow: none;
+        border-bottom: none;
+    }
+
+    .rt_nav_header.horizontal-layout .top_nav .container {
+        flex-wrap: nowrap;
+        gap: .4rem;
+    }
+
+    .rt_nav_header.horizontal-layout .top_nav .rt_nav_wrapper {
+        width: auto !important;
+        padding: 0 .4rem 0 0 !important;
+        flex-shrink: 0;
+    }
+
+    .rt_nav_header.horizontal-layout .top_nav .rt_nav_wrapper .nav_logo {
+        display: block !important;
+    }
+
+    .rt_nav_header.horizontal-layout .top_nav .rt_nav_wrapper .nav_logo img {
+        height: 44px !important;
+        max-height: 44px !important;
+        width: auto;
+        max-width: 46vw;
+        object-fit: contain;
+    }
+
+    .rt_nav_header.horizontal-layout .top_nav .nav_wrapper_main {
+        padding: 0 0 0 .4rem;
+        gap: .4rem;
+    }
+
+    .rt_nav_header.horizontal-layout .top_nav .nav_wrapper_main .navbar-nav {
+        margin-left: auto;
+    }
+
+    .rt_nav_header.horizontal-layout .top_nav .nav_wrapper_main .navbar-nav .nav-item {
+        margin: 0;
+    }
+
+    .rt_nav_header.horizontal-layout .top_nav .nav_wrapper_main .navbar-nav .nav-profile .profile_name {
+        max-width: 34vw;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        display: inline-block;
+        vertical-align: middle;
+        font-size: .86rem;
+    }
+
+    .rt_nav_header.horizontal-layout .top_nav .nav_wrapper_main .navbar-toggler {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, .14);
+        border: 1px solid rgba(255, 255, 255, .2);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 1.3rem;
+        line-height: 1;
+        flex-shrink: 0;
+        cursor: pointer;
+    }
+
+    .rt_nav_header.horizontal-layout .top_nav .nav_wrapper_main .navbar-toggler:hover {
+        background: rgba(255, 255, 255, .24);
+    }
+
+    /* ---------- DRAWER (Full-Height Fixed Left Sidebar) ---------- */
+    .rt_nav_header.horizontal-layout .nav-bottom,
+    .rt_nav_header.horizontal-layout.fixed-on-scroll .nav-bottom {
+        display: flex !important;
+        flex-direction: column !important;
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        right: auto !important;
+        width: 320px !important;
+        max-width: 88vw !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        background: #090d16 !important;
+        overflow: hidden !important;
+        box-shadow: 12px 0 40px rgba(2, 6, 23, 0.55) !important;
+        border-radius: 0 !important;
+        align-items: stretch !important;
+        z-index: 1070 !important;
+        transform: translateX(-108%) !important;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    .rt_nav_header.horizontal-layout .nav-bottom.header-toggled,
+    .rt_nav_header.horizontal-layout.fixed-on-scroll .nav-bottom.header-toggled {
+        transform: translateX(0) !important;
+    }
+
+    .rt_nav_header.horizontal-layout .nav-bottom .page-navigation {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        padding: .75rem .75rem 1.5rem !important;
+        gap: 4px !important;
+    }
+
+    .rt_nav_header.horizontal-layout .nav-bottom .page-navigation > .nav-item {
+        display: block;
+        width: 100% !important;
+        max-width: 100%;
+        flex: 0 0 auto;
+        line-height: 1.2;
+        border-bottom: none !important;
+        position: relative;
+    }
+
+    .rt_nav_header.horizontal-layout .nav-bottom .page-navigation > .nav-item > .nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: .65rem;
+        padding: .72rem .85rem;
+        font-size: .88rem;
+        font-weight: 600;
+        color: #e2e8f0;
+        border: none;
+        background: transparent;
+        min-height: 44px;
+        border-radius: 10px;
+    }
+
+    .rt_nav_header.horizontal-layout .nav-bottom .page-navigation > .nav-item > .nav-link .menu_icon {
+        margin: 0;
+        width: 20px;
+        text-align: center;
+        color: #94a3b8;
+    }
+
+    .rt_nav_header.horizontal-layout .nav-bottom .page-navigation > .nav-item > .nav-link .menu-arrow {
+        margin-left: auto;
+        font-size: .78rem;
+        color: #94a3b8;
+        transition: transform .2s ease;
+    }
+
+    .rt_nav_header.horizontal-layout .nav-bottom .page-navigation > .nav-item.show-submenu > .nav-link .menu-arrow {
+        transform: rotate(180deg);
+    }
+
+    /* Submenu — stacked accordion */
+    .rt_nav_header.horizontal-layout .nav-bottom .page-navigation > .nav-item .submenu {
+        display: none;
+        position: static !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        width: 100% !important;
+        box-shadow: none;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.04);
+        padding: .45rem;
+    }
+
+    .rt_nav_header.horizontal-layout .nav-bottom .page-navigation > .nav-item.show-submenu .submenu {
+        display: block;
+    }
+
+    .rt_nav_header.horizontal-layout .nav-bottom .page-navigation > .nav-item.mega-menu .submenu .col-group-wrapper {
+        display: block;
+        width: 100% !important;
+        margin: 0;
+        padding: 0;
+    }
+
+    .rt_nav_header.horizontal-layout .nav-bottom .page-navigation > .nav-item.mega-menu .submenu .col-group-wrapper .col-group {
+        width: 100% !important;
+        max-width: 100%;
+        flex: 0 0 100%;
+        margin: 0 0 .9rem;
+        padding: 0 .25rem;
+    }
+
+    .rt_nav_header.horizontal-layout .nav-bottom .page-navigation > .nav-item .submenu .category-heading {
+        margin: .3rem 0 .35rem;
+        padding: .3rem .4rem;
+        font-size: .7rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        color: #5eead4;
+        border-bottom: 1px solid rgba(94, 234, 212, 0.2);
+    }
+
+    .rt_nav_header.horizontal-layout .nav-bottom .page-navigation > .nav-item .submenu-item li,
+    .rt_nav_header.horizontal-layout .nav-bottom .page-navigation > .nav-item .submenu ul li {
+        margin: 0;
+    }
+
+    .rt_nav_header.horizontal-layout .nav-bottom .page-navigation > .nav-item .submenu-item li a,
+    .rt_nav_header.horizontal-layout .nav-bottom .page-navigation > .nav-item .submenu ul li a {
+        display: flex;
+        align-items: center;
+        gap: .55rem;
+        padding: .55rem .65rem;
+        font-size: .82rem;
+        border-radius: 8px;
+        color: #cbd5e1;
+        white-space: normal !important;
+        text-overflow: clip !important;
+        overflow: visible !important;
+        word-break: normal !important;
+        line-height: 1.35 !important;
+    }
+
+    .rt_nav_header.horizontal-layout .nav-bottom .page-navigation > .nav-item .submenu-item li a span,
+    .rt_nav_header.horizontal-layout .nav-bottom .page-navigation > .nav-item .submenu ul li a span {
+        white-space: normal !important;
+        text-overflow: clip !important;
+        overflow: visible !important;
+        word-break: normal !important;
+        line-height: 1.35 !important;
+        flex: 1 1 auto !important;
+    }
+
+    .rt_nav_header.horizontal-layout .nav-bottom .page-navigation > .nav-item .submenu-item li a i,
+    .rt_nav_header.horizontal-layout .nav-bottom .page-navigation > .nav-item .submenu ul li a i {
+        width: 20px;
+        text-align: center;
+        margin: 0;
+        color: #5eead4;
+    }
+
+    .rt_nav_header.horizontal-layout .nav-bottom .page-navigation > .nav-item .submenu-item li a:hover,
+    .rt_nav_header.horizontal-layout .nav-bottom .page-navigation > .nav-item .submenu ul li a:hover {
+        background: rgba(20, 184, 166, 0.16);
+        color: #5eead4;
+    }
+}
+
+/* ---------- MAIN CONTENT / BODY ---------- */
+@media (max-width: 767.98px) {
+    .main-content {
+        margin-top: 6px;
+    }
+
+    .dash > .container-fluid,
+    .pc-page > .container-fluid,
+    .container-fluid {
+        padding-left: .65rem !important;
+        padding-right: .65rem !important;
+    }
+
+    .container {
+        padding-left: .75rem !important;
+        padding-right: .75rem !important;
+    }
+
+    .card, .g-card, .pc-card, .tp-card {
+        border-radius: 12px;
+    }
+
+    .card-header {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: .5rem;
+        padding: .85rem 1rem;
+    }
+
+    .card-body, .pc-card-body, .g-card-body, .chart-box {
+        padding: .85rem !important;
+    }
+
+    /* Forms & inputs — easy to tap on phones */
+    input.form-control,
+    select.form-control,
+    textarea.form-control,
+    .form-control,
+    .pc-fld,
+    .cat-fld,
+    .pc-search {
+        font-size: 16px !important;
+        min-height: 44px;
+        border-radius: 10px;
+    }
+
+    .btn {
+        min-height: 42px;
+        white-space: normal;
+    }
+
+    .pc-btn,
+    .cat-btn-p,
+    .btn-primary,
+    .btn-success,
+    .btn-danger,
+    .btn-warning,
+    .btn-info {
+        border-radius: 10px;
+        min-height: 42px;
+        padding-left: .9rem;
+        padding-right: .9rem;
+    }
+
+    /* ---------- TABLES ---------- */
+    .table-responsive,
+    .pc-tbl-wrap,
+    .dataTables_wrapper,
+    .dataTables_scroll,
+    .dt-scroll {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        max-width: 100%;
+    }
+
+    .table td,
+    .table th,
+    .pc-tbl th,
+    .pc-tbl td {
+        white-space: normal !important;
+        word-break: break-word !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    /* Mobile table improvements - allow wrapping and smaller fonts */
+    @media (max-width: 575.98px) {
+        .table-responsive,
+        .pc-tbl-wrap,
+        .dataTables_wrapper,
+        .dataTables_scroll,
+        .dt-scroll {
+            overflow-x: auto !important;
+        }
+
+        .pc-tbl {
+            font-size: 0.75rem;
+        }
+
+        .pc-tbl th,
+        .pc-tbl td {
+            padding: 0.35rem 0.5rem;
+            white-space: normal;
+            word-break: break-word;
+        }
+
+        .pc-tbl th {
+            font-size: 0.7rem;
+        }
+
+        .pc-tbl .pc-vendor,
+        .pc-tbl .pc-name {
+            font-weight: 600;
+        }
+
+        .pc-tbl .pc-amount {
+            font-size: 0.7rem;
+            white-space: nowrap;
+        }
+
+        .pc-tbl .pc-inv {
+            font-size: 0.7rem;
+        }
+    }
+
+    .dataTables_filter,
+    .dataTables_length {
+        float: none !important;
+        text-align: left !important;
+        margin-bottom: .5rem !important;
+    }
+
+    .dataTables_filter input {
+        min-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+    }
+}
+
+/* ---------- SMALL PHONES ---------- */
+@media (max-width: 575.98px) {
+    .profile_name {
+        max-width: 30vw;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    .dash-hero {
+        height: 130px;
+        border-radius: 14px;
+        margin-bottom: .85rem;
+    }
+
+    .dash-hero-content h1 {
+        font-size: 1.02rem;
+        padding: 0 .5rem;
+    }
+
+    .dash-hero-content p {
+        font-size: .76rem;
+    }
+
+    .stat-card {
+        padding: .85rem .7rem;
+        border-radius: 14px;
+    }
+
+    .stat-label {
+        font-size: 9.5px;
+    }
+
+    .stat-value {
+        font-size: 17px !important;
+    }
+
+    .stat-sub {
+        font-size: 10px;
+    }
+
+    .stat-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        font-size: 14px;
+    }
+
+    .chart-title {
+        font-size: 13px;
+    }
+
+    .chart-sub {
+        font-size: 10.5px;
+    }
+
+    .chart-select {
+        max-width: 100%;
+        font-size: 11px;
+        padding: 5px 8px;
+    }
+
+    .low-stock-item {
+        padding: 8px 10px;
+        border-radius: 8px;
+        gap: 8px;
+    }
+
+    .low-stock-name {
+        font-size: 11.5px;
+        line-height: 1.3;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .low-stock-qty {
+        font-size: 10px;
+        padding: 2px 7px;
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    .modal-dialog {
+        margin: .5rem;
+    }
+
+    .modal-dialog .modal-body {
+        padding: 1rem;
+    }
+
+    .badge {
+        white-space: normal;
+    }
+}
+
+/* ---------- OVERLAY / BACKDROP ---------- */
+@media (max-width: 991.98px) {
+    body.drawer-open {
+        overflow: hidden;
+    }
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+   ENTERPRISE ZERO-HORIZONTAL-SCROLL & MOBILE PERFECTION SHIELD
+   Guarantees 100% responsive fit across all phone and tablet viewports
+═════════════════════════════════════════════════════════════════════ */
+html, body {
+    max-width: 100vw !important;
+    width: 100% !important;
+    overflow-x: hidden !important;
+    position: relative !important;
+    margin: 0 !important;
+}
+
+@media (max-width: 991.98px) {
+    *, ::before, ::after {
+        box-sizing: border-box !important;
+    }
+
+    .container-scroller,
+    .main-content,
+    .main-content-inner,
+    .page-body-wrapper,
+    .pc-page,
+    .trend-dashboard,
+    .sc-page,
+    .rp-mgmt,
+    .un-page,
+    .tb-page,
+    .pos-wrap,
+    .container-fluid,
+    .container,
+    .card,
+    .t-card,
+    .g-card,
+    .dist-card,
+    .pv-card,
+    .rv-card,
+    .ev-card {
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Prevent negative margin from .row pushing outside viewport */
+    .row {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    .row > [class*="col-"] {
+        padding-left: 5px !important;
+        padding-right: 5px !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* All table containers scroll internally without breaking page width */
+    .table-responsive,
+    .pc-tbl-wrap,
+    .sl-table-wrapper,
+    .rp-table-wrapper,
+    .pl-table-wrapper,
+    .sc-tbl-wrap,
+    .be-excel-wrap,
+    .dataTables_wrapper,
+    .dataTables_scroll,
+    .dt-scroll,
+    .rvf-table-container {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Prevent any images, svg, canvas or iframes from pushing viewport width */
+    img, svg, canvas, iframe, .chartjs-render-monitor, .apexcharts-canvas, .c3 {
+        max-width: 100% !important;
+        height: auto !important;
+        box-sizing: border-box !important;
+    }
+    .chart-box, .chart-container {
+        max-width: 100% !important;
+        overflow: hidden !important;
+        position: relative !important;
+    }
+
+    /* Form controls, input groups & filters wrap properly */
+    .input-group {
+        max-width: 100% !important;
+    }
+
+    /* Modals stay inside screen width */
+    .modal-dialog {
+        max-width: calc(100vw - 1rem) !important;
+        margin: 0.5rem auto !important;
+    }
+    .modal-content {
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+    }
+
+    /* Buttons flex nicely and don't overflow small screens */
+    .btn, .pc-btn, .sc-btn, .rp-btn, .evf-btn {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+}
