@@ -6,6 +6,7 @@ use App\Models\BookerLocationLog;
 use App\Models\BookerVisit;
 use App\Models\Distributor;
 use App\Models\DistributorCustomer;
+use App\Models\DistributorShopBooking;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
@@ -201,6 +202,27 @@ class LiveDemoSeeder extends Seeder
             ]);
         }
 
+        $bookingNo = sprintf('DEMO-B%d-%s', $bookerId, str_replace('-', '', $dateStr));
+        $grandTotal = 8500 + ($bIdx * 2350) + ($dIdx * 1100);
+
+        $booking = DistributorShopBooking::firstOrCreate(
+            ['booking_no' => $bookingNo],
+            [
+                'distributor_id' => $distId,
+                'booker_user_id' => $bookerId,
+                'distributor_customer_id' => $shop1->id,
+                'booking_date' => $dateStr,
+                'payment_type' => $dIdx % 2 === 0 ? 'cash' : 'credit',
+                'total_items' => 3,
+                'total_qty' => 18,
+                'subtotal' => $grandTotal,
+                'discount' => 0,
+                'grand_total' => $grandTotal,
+                'status' => $dIdx === 2 ? 'booked' : 'delivered',
+                'notes' => 'Demo order from LiveDemoSeeder',
+            ]
+        );
+
         BookerVisit::firstOrCreate(
             [
                 'distributor_id' => $distId,
@@ -210,6 +232,7 @@ class LiveDemoSeeder extends Seeder
             ],
             [
                 'visit_type' => 'ordered',
+                'booking_id' => $booking->id,
                 'latitude' => $s1Lat,
                 'longitude' => $s1Lng,
                 'visited_at' => $start->copy()->addMinutes(6),
