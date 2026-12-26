@@ -79,18 +79,18 @@ class LiveDemoSeeder extends Seeder
             ['Royal Bakers & Mart', 'Zubair Alam',    'Lines Area',      'saturday', -0.0015,  0.0050, 21500],
         ];
 
+        $aliBooker = $bookers[0]; // ali@gmail.com
         $customers = [];
         foreach ($shopDefs as $idx => $def) {
             [$shopName, $owner, $area, $routeDay, $dLat, $dLng, $balance] = $def;
-            $assignedBooker = $bookers[$idx % count($bookers)];
 
-            $customers[] = DistributorCustomer::firstOrCreate(
+            $customer = DistributorCustomer::firstOrCreate(
                 [
                     'distributor_id' => $distributor->id,
                     'shop_name' => $shopName,
                 ],
                 [
-                    'booker_user_id' => $assignedBooker->id,
+                    'booker_user_id' => $aliBooker->id,
                     'owner_name' => $owner,
                     'phone' => sprintf('0300%07d', 1000 + $idx),
                     'area' => $area,
@@ -102,6 +102,11 @@ class LiveDemoSeeder extends Seeder
                     'longitude' => $baseLng + $dLng,
                 ]
             );
+            if ($customer->booker_user_id !== $aliBooker->id) {
+                $customer->booker_user_id = $aliBooker->id;
+                $customer->save();
+            }
+            $customers[] = $customer;
         }
 
         // 3. Seed last 3 days (day before yesterday, yesterday, today) for all 5 bookers
