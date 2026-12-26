@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Events\BookerLocationUpdated;
 use App\Http\Controllers\Controller;
 use App\Models\BookerLocationLog;
 use Illuminate\Http\JsonResponse;
@@ -189,7 +190,7 @@ class BookerLocationController extends Controller
             }
         }
 
-        BookerLocationLog::create([
+        $log = BookerLocationLog::create([
             'distributor_id' => $distributorId,
             'booker_user_id' => $bookerUserId,
             'client_uuid' => $uuid,
@@ -206,6 +207,14 @@ class BookerLocationController extends Controller
             'recorded_at' => $recordedAt,
             'device_time' => $deviceTime,
         ]);
+
+        if (! $isRejected) {
+            try {
+                broadcast(new BookerLocationUpdated($log))->toOthers();
+            } catch (\Throwable $e) {
+                // Safe no-op when broadcasting driver is log/null or Reverb is not running (e.g. shared cPanel)
+            }
+        }
 
         return $isRejected ? 'rejected' : 'saved';
     }
